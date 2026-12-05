@@ -1,0 +1,70 @@
+# Copy to ignored studynotes.local.toml and configure model IDs before enabling.
+# Credentials are resolved from environment variables named by secret_env.
+
+[[accounts]]
+id = "freemodel-primary"
+provider = "freemodel"
+secret_env = "STUDYSATHI_FREEMODEL_API_KEY"
+enabled = false
+priority = 10
+model = ""
+
+[[accounts]]
+id = "openai-personal"
+provider = "openai"
+secret_env = "STUDYNOTES_OPENAI_PERSONAL"
+enabled = false
+priority = 20
+model = ""
+
+[[accounts]]
+id = "gemini-personal"
+provider = "gemini"
+secret_env = "STUDYNOTES_GEMINI_PERSONAL"
+enabled = false
+priority = 30
+model = ""
+
+[[accounts]]
+id = "anthropic-personal"
+provider = "anthropic"
+secret_env = "STUDYNOTES_ANTHROPIC_PERSONAL"
+enabled = false
+priority = 40
+model = ""
+
+[[accounts]]
+id = "groq-personal"
+provider = "groq"
+secret_env = "STUDYNOTES_GROQ_PERSONAL"
+enabled = false
+priority = 50
+model = ""
+
+[[accounts]]
+id = "openrouter-personal"
+provider = "openrouter"
+secret_env = "STUDYNOTES_OPENROUTER_PERSONAL"
+enabled = false
+priority = 60
+model = ""
+
+# Duplicate an account table to add another named key/account for a provider.
+# Do not use account rotation to bypass provider-level quota or rate limits.
+
+# Capabilities and costs are per provider/model, not per provider. Add an entry
+# only after verifying that model's official documentation/catalog metadata.
+#
+# [[models]]
+# provider = "freemodel"
+# model = "exact-model-id"
+# capabilities = ["text_input", "text_output", "vision", "streaming"]
+# structured_output = true
+# tool_calling = true
+# audio_transcription = false
+# context_window = 32000
+# max_output_tokens = 4096
+# [models.costs]
+# input_per_million = 0.1
+# output_per_million = 0.5
+# observed_at = "YYYY-MM-DD"

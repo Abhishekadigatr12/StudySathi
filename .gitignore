@@ -1,0 +1,36 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+.uv-cache/
+.superpowers/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+studynotes.local.toml
+*.pem
+*.key
+
+# User data and generated artifacts
+input/**
+!input/**/
+!input/**/.gitkeep
+output/**
+!output/**/
+!output/**/.gitkeep
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
