@@ -104,6 +104,19 @@ def test_analysis_runs_logical_stages_and_retains_traceable_results(tmp_path):
     assert result.models == tuple((r.stage, "fake", "test-model") for r in router.requests)
 
 
+def test_analysis_namespace_is_applied_to_checkpoint_stage_names(tmp_path):
+    router = FakeRouter()
+    StudyAnalyzer(router, CheckpointStore(tmp_path)).analyze(
+        IngestionReport((document(),)), "run-batched", stage_namespace="batch-3"
+    )
+    assert [request.stage for request in router.requests] == [
+        "source_analysis:batch-3:source-1:0",
+        "topic_extraction:batch-3:source-1:0",
+        "explanation:batch-3:source-1:0",
+        "cross_source_synthesis:batch-3:0:0",
+    ]
+
+
 def test_multiple_sources_are_processed_and_compared(tmp_path):
     router = FakeRouter()
     analyzer = StudyAnalyzer(router, CheckpointStore(tmp_path))

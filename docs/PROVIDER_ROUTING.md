@@ -68,7 +68,7 @@ HTTP status alone is insufficient: a rate-limit response and a billing quota res
 
 After each generic or Phase 5 analysis stage completes, persist its output atomically with run ID, input fingerprint, stage/schema version, provider, model, and usage. If a stage fails over, resume that stage from its input and keep earlier successful stages. Changed input or schema invalidates the corresponding checkpoint.
 
-The per-run report records provider/account, model, stage, token counts when returned, estimated cost and pricing timestamp, normalized error category, retry/fallback events, and model changes. Missing usage/pricing remains explicitly unknown. Prompts, source contents, keys, authorization headers, and raw provider bodies are excluded. Phase 5 uses these generic checkpoints and reports for source-analysis stages; final note generation remains later work.
+The per-run report records provider/account, model, stage, token counts when returned, estimated cost and pricing timestamp, normalized error category, retry/fallback events, and model changes. Missing usage/pricing remains explicitly unknown. Prompts, source contents, keys, authorization headers, and raw provider bodies are excluded. Phases 5 and 6 use these generic checkpoints and reports for source-analysis and note-generation stages.
 
 ## Required tests for the Local AI phase
 

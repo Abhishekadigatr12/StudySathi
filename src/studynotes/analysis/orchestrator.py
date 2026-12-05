@@ -71,7 +71,9 @@ class StudyAnalyzer:
         self.max_output_tokens = max_output_tokens
         self.max_image_bytes = max_image_bytes
 
-    def analyze(self, report: IngestionReport, run_id: str) -> AnalysisResult:
+    def analyze(
+        self, report: IngestionReport, run_id: str, *, stage_namespace: str | None = None
+    ) -> AnalysisResult:
         static_unsupported: list[dict] = []
         source_paths = {doc.source.source_id: doc.source.source_path for doc in report.documents}
         values: dict[str, list] = {
@@ -128,9 +130,15 @@ class StudyAnalyzer:
                     )
                     continue
 
-                source_name = f"source_analysis:{chunk.source_id}:{chunk_index}"
-                topic_name = f"topic_extraction:{chunk.source_id}:{chunk_index}"
-                explanation_name = f"explanation:{chunk.source_id}:{chunk_index}"
+                source_name = _stage_name(
+                    "source_analysis", stage_namespace, chunk.source_id, chunk_index
+                )
+                topic_name = _stage_name(
+                    "topic_extraction", stage_namespace, chunk.source_id, chunk_index
+                )
+                explanation_name = _stage_name(
+                    "explanation", stage_namespace, chunk.source_id, chunk_index
+                )
                 references = chunk.references
                 stage_refs = {
                     source_name: references,
@@ -230,7 +238,9 @@ class StudyAnalyzer:
                 synthesis_stages: list[StageSpec] = []
                 synthesis_refs: dict[str, tuple[SourceReference, ...]] = {}
                 for batch_index, batch in enumerate(batches):
-                    name = f"cross_source_synthesis:{synthesis_level}:{batch_index}"
+                    name = _stage_name(
+                        "cross_source_synthesis", stage_namespace, synthesis_level, batch_index
+                    )
                     references = tuple(reference for _, refs in batch for reference in refs)
                     synthesis_refs[name] = references
                     stage_refs[name] = references
@@ -356,6 +366,11 @@ def _request(stage: str, stage_name: str, prompt: str, max_output_tokens: int) -
 
 def _stage_kind(stage_name: str) -> str:
     return stage_name.split(":", maxsplit=1)[0]
+
+
+def _stage_name(kind: str, namespace: str | None, *parts: object) -> str:
+    values = (kind, *((namespace,) if namespace else ()), *(str(part) for part in parts))
+    return ":".join(values)
 
 
 def _unsupported_record(value: dict) -> object:

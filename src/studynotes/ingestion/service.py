@@ -24,6 +24,10 @@ from studynotes.ingestion.parsers.documents import (
     parse_text_file,
 )
 
+SUPPORTED_EXTENSIONS = frozenset(
+    {".json", ".pdf", ".docx", ".pptx", ".md", ".text", ".txt", *IMAGE_TYPES}
+)
+
 
 class IngestionService:
     """Read supplied files without changing or copying their source bytes."""

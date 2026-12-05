@@ -1,0 +1,17 @@
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm;
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; }
+}
+body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; color: #20242b; font-size: 10.5pt; line-height: 1.48; }
+h1, h2, h3 { color: #162b4d; line-height: 1.2; break-after: avoid; }
+h1 { font-size: 24pt; }
+h1:first-child { margin-top: 48mm; margin-bottom: 20mm; font-size: 28pt; text-align: center; break-after: page; }
+h2 { margin-top: 1.5em; border-bottom: 1px solid #cbd5e1; padding-bottom: .2em; }
+table { width: 100%; border-collapse: collapse; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #eef3f8; }
+blockquote { border-left: 3px solid #7b91ad; margin-left: 0; padding-left: 1em; color: #45556b; }
+code { font-family: "DejaVu Sans Mono", monospace; }
